@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>M3DCI Eurolink IP Address Information</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 30px;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+.saved {
+    text-align: center;
+    color: green;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>IP Address Database</h2>
+
+    <label>Iloilo IP Address:</label>
+    <input type="text" id="iloilo">
+
+    <label>Nord IP Address:</label>
+    <input type="text" id="nord">
+
+    <label>Tindalo IP Address:</label>
+    <input type="text" id="tindalo">
+
+    <label>Old Nord Accounts IP Address:</label>
+    <input type="text" id="oldnord">
+
+    <button onclick="saveData()">Save IP Addresses</button>
+
+    <div class="saved" id="status"></div>
+</div>
+
+<script>
+function saveData() {
+    localStorage.setItem("iloilo_ip", document.getElementById("iloilo").value);
+    localStorage.setItem("nord_ip", document.getElementById("nord").value);
+    localStorage.setItem("tindalo_ip", document.getElementById("tindalo").value);
+    localStorage.setItem("oldnord_ip", document.getElementById("oldnord").value);
+
+    document.getElementById("status").textContent = "IP Addresses Saved!";
+}
+
+// Load saved data on page load
+window.onload = function() {
+    document.getElementById("iloilo").value = localStorage.getItem("iloilo_ip") || "";
+    document.getElementById("nord").value = localStorage.getItem("nord_ip") || "";
+    document.getElementById("tindalo").value = localStorage.getItem("tindalo_ip") || "";
+    document.getElementById("oldnord").value = localStorage.getItem("oldnord_ip") || "";
+};
+</script>
+
+</body>
+</html>
